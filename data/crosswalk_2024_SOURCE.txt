@@ -1,0 +1,5 @@
+Retrieved 2026-12-06 (UTC).
+Tract internal points: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_tracts_17.txt
+Community areas: https://data.cityofchicago.org/api/views/igwz-8jzy/rows.csv?accessType=DOWNLOAD
+Method: whole tract to the community area containing its internal point.
+1332 Cook County tracts, 792 assigned to 77 areas.
