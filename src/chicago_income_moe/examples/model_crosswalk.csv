@@ -1,0 +1,7 @@
+geoid,area,weight
+MODEL-A0,MODEL area A,1.0
+MODEL-A1,MODEL area A,1.0
+MODEL-A2,MODEL area A,0.5
+MODEL-B0,MODEL area B,1.0
+MODEL-B1,MODEL area B,1.0
+MODEL-B2,MODEL area B,0.5
