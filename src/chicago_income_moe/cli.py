@@ -9,7 +9,9 @@ from importlib import resources
 from pathlib import Path
 
 from chicago_income_moe import __version__
-from chicago_income_moe.io import fetch, read_crosswalk, read_tracts
+from chicago_income_moe.cmap import fetch_cmap
+from chicago_income_moe.geo import fetch_crosswalk
+from chicago_income_moe.io import fetch_summary_file, read_crosswalk, read_tracts
 from chicago_income_moe.method import Distribution, Median, aggregate, median
 
 
@@ -55,13 +57,24 @@ def main(argv: list[str] | None = None) -> int:
         help="household income design factor from the ACS PUMS Accuracy of the Data statement",
     )
     c.add_argument("--out", type=Path)
-    f = sub.add_parser("fetch", help="download Cook County tracts from the Census API")
+    f = sub.add_parser("fetch", help="Cook County tracts from the ACS Summary File (no key)")
     f.add_argument("--year", type=int, required=True, help="last year of the ACS 5-year release")
     f.add_argument("--destination", type=Path, default=Path("fetched"))
+    x = sub.add_parser("crosswalk", help="assign tracts to community areas by internal point")
+    x.add_argument("--year", type=int, required=True, help="Gazetteer year")
+    x.add_argument("--destination", type=Path, default=Path("fetched"))
+    cm = sub.add_parser("cmap", help="fetch CMAP community-area snapshot layer for comparison")
+    cm.add_argument("--destination", type=Path, default=Path("fetched"))
     args = parser.parse_args(argv)
 
     if args.command == "fetch":
-        print(f"Wrote {fetch(args.year, args.destination)}")
+        print(f"Wrote {fetch_summary_file(args.year, args.destination)}")
+        return 0
+    if args.command == "crosswalk":
+        print(f"Wrote {fetch_crosswalk(args.year, args.destination)}")
+        return 0
+    if args.command == "cmap":
+        fetch_cmap(args.destination)
         return 0
     if args.command == "demo":
         base = resources.files("chicago_income_moe").joinpath("examples")
