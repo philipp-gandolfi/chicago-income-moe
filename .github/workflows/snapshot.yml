@@ -34,7 +34,8 @@ jobs:
           chicago-income-moe crosswalk --year 2024 --destination data
           chicago-income-moe cmap --destination data
           mkdir -p results
-          chicago-income-moe compute --tracts data/b19001_cook_tracts_2024.csv --crosswalk data/crosswalk_tracts_to_community_areas_2024.csv --design-factor 1.5 --out results/community_areas_2024.csv
+          chicago-income-moe compute --tracts data/b19001_cook_tracts_2024.csv --crosswalk data/crosswalk_tracts_to_community_areas_2024.csv --design-factor 1.5 --out results/community_areas_2024.csv > results/compute_output.txt
+          chicago-income-moe compare --results results/community_areas_2024.csv --cmap data/cmap_cds_2026_layer11.json --out results/cmap_comparison_2024.csv > results/compare_output.txt
       - name: Push the snapshot branch
         env:
           BRANCH: snapshot/${{ github.run_id }}

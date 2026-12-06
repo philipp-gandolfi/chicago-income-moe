@@ -1,0 +1,10 @@
+77 of 77 community areas have a median here and at CMAP.
+CMAP's median lies within this repository's approximate 90% MOE in 77 of 77.
+Absolute difference: median $0, largest $1,643.
+Households: 1,159,889 here (whole tracts) against 1,160,160 at CMAP (apportioned).
+Largest differences:
+  Woodlawn                 here $41,445 (MOE $13,930), CMAP $39,802, difference $+1,643
+  Logan Square             here $109,043 (MOE $15,127), CMAP $107,916, difference $+1,127
+  West Town                here $140,304 (MOE $18,953), CMAP $141,208, difference $-904
+  South Shore              here $43,241 (MOE $10,731), CMAP $44,028, difference $-787
+  O'Hare                   here $83,663 (MOE $31,763), CMAP $83,116, difference $+547

@@ -9,9 +9,22 @@ from importlib import resources
 from pathlib import Path
 
 from chicago_income_moe import __version__
-from chicago_income_moe.cmap import fetch_cmap
+from chicago_income_moe.cmap import (
+    compare,
+    fetch_cmap,
+    read_cmap,
+    read_results,
+    summary,
+    write_comparison,
+)
 from chicago_income_moe.geo import fetch_crosswalk
-from chicago_income_moe.io import fetch_summary_file, read_crosswalk, read_tracts
+from chicago_income_moe.io import (
+    fetch_api,
+    fetch_summary_file,
+    read_area_numbers,
+    read_crosswalk,
+    read_tracts,
+)
 from chicago_income_moe.method import Distribution, Median, aggregate, median
 
 
@@ -60,21 +73,38 @@ def main(argv: list[str] | None = None) -> int:
     f = sub.add_parser("fetch", help="Cook County tracts from the ACS Summary File (no key)")
     f.add_argument("--year", type=int, required=True, help="last year of the ACS 5-year release")
     f.add_argument("--destination", type=Path, default=Path("fetched"))
+    f.add_argument(
+        "--source",
+        choices=["summary-file", "api"],
+        default="summary-file",
+        help="api needs CENSUS_API_KEY in the environment; the Summary File needs no key",
+    )
     x = sub.add_parser("crosswalk", help="assign tracts to community areas by internal point")
     x.add_argument("--year", type=int, required=True, help="Gazetteer year")
     x.add_argument("--destination", type=Path, default=Path("fetched"))
     cm = sub.add_parser("cmap", help="fetch CMAP community-area snapshot layer for comparison")
     cm.add_argument("--destination", type=Path, default=Path("fetched"))
+    cp = sub.add_parser("compare", help="compare computed medians with CMAP's snapshot")
+    cp.add_argument("--results", type=Path, required=True)
+    cp.add_argument("--cmap", type=Path, required=True)
+    cp.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
 
     if args.command == "fetch":
-        print(f"Wrote {fetch_summary_file(args.year, args.destination)}")
+        get = fetch_api if args.source == "api" else fetch_summary_file
+        print(f"Wrote {get(args.year, args.destination)}")
         return 0
     if args.command == "crosswalk":
         print(f"Wrote {fetch_crosswalk(args.year, args.destination)}")
         return 0
     if args.command == "cmap":
         fetch_cmap(args.destination)
+        return 0
+    if args.command == "compare":
+        rows = compare(read_results(args.results), read_cmap(args.cmap))
+        print("\n".join(summary(rows)))
+        if args.out:
+            write_comparison(rows, args.out)
         return 0
     if args.command == "demo":
         base = resources.files("chicago_income_moe").joinpath("examples")
@@ -86,12 +116,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     results = compute(read_tracts(args.tracts), read_crosswalk(args.crosswalk), args.design_factor)
     print(show(results))
+    numbers = read_area_numbers(args.crosswalk)
     if args.out:
         with args.out.open("w", newline="") as handle:
             w = csv.writer(handle)
-            w.writerow(["area", "households", "median", "moe90", "note"])
-            for area, (total, m) in results.items():
-                w.writerow([area, round(total), m.value, m.moe, m.note])
+            w.writerow(["area_number", "area", "households", "median", "moe90_approx", "note"])
+            for area, (total, m) in sorted(results.items(), key=lambda kv: numbers.get(kv[0], 0)):
+                w.writerow([numbers.get(area, ""), area, round(total), m.value, m.moe, m.note])
     return 0
 
 

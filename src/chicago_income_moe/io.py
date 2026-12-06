@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
@@ -80,9 +81,15 @@ def rows_from_api(table: list[list[str]]) -> dict[str, Distribution]:
     return out
 
 
-def fetch(year: int, destination: Path) -> Path:
-    """Download all Cook County tracts for one ACS 5-year release. Needs network access."""
-    with urllib.request.urlopen(API.format(year=year), timeout=60) as response:
+def fetch_api(year: int, destination: Path) -> Path:  # pragma: no cover - network
+    """The same table from the Census API. The key comes only from the CENSUS_API_KEY variable."""
+    import os
+
+    key = os.environ.get("CENSUS_API_KEY")
+    if not key:
+        raise SystemExit("set CENSUS_API_KEY, or use the Summary File source, which needs no key")
+    url = API.format(year=year) + "&key=" + urllib.parse.quote(key)
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as response:
         table = json.load(response)
     destination.mkdir(parents=True, exist_ok=True)
     path = destination / f"b19001_cook_tracts_{year}.csv"
@@ -108,6 +115,14 @@ def read_tracts(path: Path) -> dict[str, Distribution]:
             moes = [float(row[f"M{s}"]) for s, _, _ in BRACKETS]
             out[row["geoid"]] = Distribution(counts, moes)
     return out
+
+
+def read_area_numbers(path: Path) -> dict[str, int]:
+    """{area name: community area number} when the crosswalk has an area_number column."""
+    with path.open(newline="") as handle:
+        return {
+            r["area"]: int(r["area_number"]) for r in csv.DictReader(handle) if r.get("area_number")
+        }
 
 
 def read_crosswalk(path: Path) -> list[tuple[str, str, float]]:

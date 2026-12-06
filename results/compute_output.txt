@@ -1,0 +1,78 @@
+Area                          Households      Median   90% MOE  Note
+Albany Park                       17,435      86,513    17,580  
+Archer Heights                     4,507      67,012    34,257  
+Armour Square                      5,783      45,212    25,646  
+Ashburn                           13,014      82,235    18,549  
+Auburn Gresham                    17,440      47,170    12,138  
+Austin                            35,781      47,533     7,781  
+Avalon Park                        3,967      57,934    36,780  
+Avondale                          14,965      93,916    17,328  
+Belmont Cragin                    22,581      68,284    14,165  
+Beverly                            7,366     132,097    36,071  
+Bridgeport                        14,124      74,635    15,905  
+Brighton Park                     13,564      66,071    14,070  
+Burnside                           1,035      46,691    35,335  
+Calumet Heights                    5,582      65,978    24,085  
+Chatham                           14,872      43,519    11,816  
+Chicago Lawn                      17,593      53,852    12,289  
+Clearing                           9,023      78,437    25,329  
+Douglas                           10,437      46,865    17,887  
+Dunning                           16,219      87,411    17,456  
+East Garfield Park                 7,812      37,170    14,549  
+East Side                          7,348      61,967    19,575  
+Edgewater                         30,501      70,549    12,863  
+Edison Park                        4,681     128,066    47,948  
+Englewood                          9,508      31,397    14,071  
+Forest Glen                        7,251     131,665    45,342  
+Fuller Park                        1,024      20,042    23,234  
+Gage Park                         10,535      63,702    14,316  
+Garfield Ridge                    12,657      96,218    28,507  
+Grand Boulevard                   12,247      50,075    23,267  
+Greater Grand Crossing            12,857      37,962    11,988  
+Hegewisch                          3,646      65,775    30,872  
+Hermosa                            7,517      70,767    19,881  
+Humboldt Park                     19,182      56,531    14,881  
+Hyde Park                         15,027      69,838    16,336  
+Irving Park                       22,231      91,411    18,806  
+Jefferson Park                    11,338      96,870    19,817  
+Kenwood                            9,916      64,746    26,274  
+Lake View                         58,374     105,499    12,194  
+Lincoln Park                      33,772     137,914    22,137  
+Lincoln Square                    19,871      92,490    17,067  
+Logan Square                      33,590     109,043    15,127  
+Loop                              24,974     119,471    15,942  
+Lower West Side                   14,718      80,267    19,236  
+McKinley Park                      5,686      79,960    39,474  
+Montclare                          5,010      72,340    41,129  
+Morgan Park                        8,468      70,809    25,378  
+Mount Greenwood                    7,419     115,423    29,116  
+Near North Side                   69,552     124,208    12,528  
+Near South Side                   17,032     118,170    27,306  
+Near West Side                    36,382     111,332    17,868  
+New City                          13,850      55,515    14,884  
+North Center                      14,868     145,659    33,918  
+North Lawndale                    12,307      42,221    12,308  
+North Park                         6,825      77,173    30,203  
+Norwood Park                      15,252     110,609    23,183  
+O'Hare                             6,519      83,663    31,763  
+Oakland                            3,294      27,757    30,551  
+Portage Park                      23,917      90,361    16,251  
+Pullman                            3,082      62,475    31,997  
+Riverdale                          2,845      17,639    17,150  
+Rogers Park                       26,186      60,916    10,714  
+Roseland                          13,998      48,745    15,785  
+South Chicago                     11,158      40,515    18,089  
+South Deering                      5,330      39,340    26,169  
+South Lawndale                    20,780      54,569     9,637  
+South Shore                       25,043      43,241    10,731  
+Uptown                            32,895      70,067    11,413  
+Washington Heights                 9,500      68,129    17,329  
+Washington Park                    5,330      35,737    17,756  
+West Elsdon                        5,576      75,895    30,449  
+West Englewood                     9,826      38,273    12,804  
+West Garfield Park                 5,916      38,642    16,243  
+West Lawn                          9,487      73,123    21,032  
+West Pullman                       9,071      54,430    20,412  
+West Ridge                        26,603      70,823    12,633  
+West Town                         43,159     140,304    18,953  
+Woodlawn                          11,858      41,445    13,930  

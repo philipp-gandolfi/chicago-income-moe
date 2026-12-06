@@ -9,7 +9,10 @@ from chicago_income_moe.geo import (
 from chicago_income_moe.io import rows_from_summary_file
 from chicago_income_moe.method import BRACKETS
 
-SQUARE_WITH_HOLE = "MULTIPOLYGON (((0 0, 10 0, 10 10, 0 10, 0 0), (4 4, 6 4, 6 6, 4 6, 4 4)), ((20 20, 30 20, 30 30, 20 20)))"
+SQUARE_WITH_HOLE = (
+    "MULTIPOLYGON (((0 0, 10 0, 10 10, 0 10, 0 0), (4 4, 6 4, 6 6, 4 6, 4 4)),"
+    " ((20 20, 30 20, 30 30, 20 20)))"
+)
 
 
 def test_parse_multipolygon_keeps_rings_and_polygons() -> None:
@@ -34,7 +37,10 @@ def test_read_areas_from_city_csv() -> None:
 
 
 def test_gazetteer_tab_and_pipe() -> None:
-    tab = "USPS\tGEOID\tALAND\tINTPTLAT\tINTPTLONG   \nIL\t17031010100\t1\t42.02\t-87.67\nIL\t17043000100\t1\t41.9\t-88.0\n"
+    tab = (
+        "USPS\tGEOID\tALAND\tINTPTLAT\tINTPTLONG   \n"
+        "IL\t17031010100\t1\t42.02\t-87.67\nIL\t17043000100\t1\t41.9\t-88.0\n"
+    )
     pipe = "USPS|GEOID|INTPTLAT|INTPTLONG\nIL|17031010100|42.02|-87.67\n"
     assert read_gazetteer(tab) == {"17031010100": (-87.67, 42.02)}
     assert read_gazetteer(pipe) == {"17031010100": (-87.67, 42.02)}

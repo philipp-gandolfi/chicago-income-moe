@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/philipp-gandolfi/chicago-income-moe/actions/workflows/tests.yml/badge.svg)](https://github.com/philipp-gandolfi/chicago-income-moe/actions/workflows/tests.yml)
 
-**Chicago's 77 community areas are not Census geographies, and medians cannot be added up across tracts. chicago-income-moe rebuilds each area's household income distribution from ACS table B19001, interpolates the median and approximates its margin of error the way the Census Bureau describes.**
+**Chicago's 77 community areas are not Census geographies, and medians cannot be added up across tracts. chicago-income-moe rebuilds each area's household income distribution from ACS table B19001, interpolates the median, approximates its margin of error the way the Census Bureau describes, and shows how far the result lies from CMAP's published figure.**
 
 Independent open-source project. Not affiliated with or endorsed by the City of Chicago, CMAP or the U.S. Census Bureau.
 
@@ -39,13 +39,33 @@ Neighborhood comparisons often take a median for a community area as exact, or a
 
 ## What it does
 
-1. `chicago-income-moe fetch --year 2024` downloads B19001 (16 income brackets with their margins of error) for every Cook County tract from the Census API.
-2. You supply a crosswalk CSV (`geoid,area,weight`) that assigns tracts to community areas; the weight is the share of a split tract that falls in the area.
-3. `chicago-income-moe compute --tracts ... --crosswalk ... --design-factor DF` sums the brackets (MOE of a sum: square root of the summed squared MOEs), interpolates the median within its bracket, and approximates the median's 90 percent MOE with the design-factor method: SE(50%) = DF × √(99/B × 50²), interpolate the incomes at 50 ± SE, MOE = 1.645 × half the distance.
+1. `chicago-income-moe fetch --year 2024 --destination data` downloads table B19001 (16 income brackets, each with its margin of error) from the table-based ACS Summary File on www2.census.gov and keeps the 1,332 Cook County tracts. No API key is needed. `--source api` uses the Census API instead, with the key read only from `CENSUS_API_KEY`.
+2. `chicago-income-moe crosswalk --year 2024 --destination data` puts each tract into the community area that contains the tract's internal point (Census Gazetteer) in the city's community-area boundaries.
+3. `chicago-income-moe compute ... --design-factor 1.5` sums the brackets per area (MOE of a sum: square root of the summed squared MOEs), interpolates the median linearly within its bracket, and approximates the median's 90 percent margin of error: SE(50%) = DF × √(99/B × 50²), incomes at 50 ± SE, MOE = 1.645 × half the distance.
+4. `chicago-income-moe cmap` and `compare` fetch CMAP's 2026 Community Data Snapshots layer for the 77 areas and set its `MEDINC` beside each computed median.
 
-The design factor for household income comes from the ACS PUMS *Accuracy of the Data* statement for your release; the tool does not guess it. The California State Data Center's worked example uses 1.5, and the demo uses that value.
+The workflow **snapshot public data** runs steps 1 to 4 in GitHub Actions and pushes the files to a review branch; the reviewed files are in `data/` and `results/`, each with its source and retrieval date. A test recomputes the results from `data/` on every run.
 
-Sources: U.S. Census Bureau, *Understanding and Using American Community Survey Data* (2018), chapter 8; California State Data Center, *How to Recalculate a Median*.
+Sources: U.S. Census Bureau, *Understanding and Using American Community Survey Data* (2018), chapter 8; California State Data Center, *How to Recalculate a Median*; City of Chicago, Boundaries - Community Areas (`igwz-8jzy`); CMAP, Community Data Snapshots (2026).
+
+## Results: ACS 2020-2024
+
+All 77 areas, with households, median and approximate MOE, are in [`results/community_areas_2024.csv`](results/community_areas_2024.csv); the comparison is in [`results/cmap_comparison_2024.csv`](results/cmap_comparison_2024.csv). Data retrieved 6 December 2026. `chicago-income-moe compare` prints:
+
+```text
+77 of 77 community areas have a median here and at CMAP.
+CMAP's median lies within this repository's approximate 90% MOE in 77 of 77.
+Absolute difference: median $0, largest $1,643.
+Households: 1,159,889 here (whole tracts) against 1,160,160 at CMAP (apportioned).
+Largest differences:
+  Woodlawn                 here $41,445 (MOE $13,930), CMAP $39,802, difference $+1,643
+  Logan Square             here $109,043 (MOE $15,127), CMAP $107,916, difference $+1,127
+  West Town                here $140,304 (MOE $18,953), CMAP $141,208, difference $-904
+  South Shore              here $43,241 (MOE $10,731), CMAP $44,028, difference $-787
+  O'Hare                   here $83,663 (MOE $31,763), CMAP $83,116, difference $+547
+```
+
+The close agreement says the two calculations do the same arithmetic on nearly the same tracts. It does not confirm the margin of error, which neither figure states exactly.
 
 ## Run the checks
 
@@ -58,7 +78,7 @@ pytest -q
 
 ## Status: alpha
 
-No Chicago results are published here yet: the demo runs on invented MODEL tracts, and real numbers appear only after you run `fetch` and `compute` with a crosswalk. The Census Bureau warns that this method will not reproduce its own published medians, which use finer distributions, and that the approximated MOE can be too high or too low. A median in the open top bracket ($200,000 or more) is reported as such, without a value.
+The margin of error is an approximation and is labeled `moe90_approx`. The design factor 1.5 is the value in the California State Data Center's worked example, not a factor published for Chicago; the Census Bureau warns that this method can give a margin that is too high or too low and will not reproduce its own published medians. Whole tracts go to one area by their internal point, while CMAP apportions tracts that cross a boundary; that is why the household totals differ by a few hundred. A median in the open top bracket ($200,000 or more) would be reported without a value; none of the 77 is. The demo under "What you will see" runs on invented MODEL tracts to show the method in a few lines.
 
 ## How this was built
 

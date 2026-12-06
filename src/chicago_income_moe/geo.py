@@ -21,6 +21,7 @@ GAZETTEER = (
 COMMUNITY_AREAS = "https://data.cityofchicago.org/api/views/igwz-8jzy/rows.csv?accessType=DOWNLOAD"
 UA = {"User-Agent": "chicago-income-moe (+https://github.com/philipp-gandolfi/chicago-income-moe)"}
 
+NAME_FIXES = {"Ohare": "O'Hare", "Mckinley Park": "McKinley Park"}  # title() of the city's capitals
 Ring = list[tuple[float, float]]
 Polygon = list[Ring]
 

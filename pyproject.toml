@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "chicago-income-moe"
 version = "0.1.0"
-description = "Median household income for Chicago community areas from ACS table B19001, with interpolated medians and margins of error."
+description = "Median household income for Chicago's 77 community areas from ACS table B19001 (2020-2024), interpolated, with an approximate margin of error and a comparison with CMAP."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
